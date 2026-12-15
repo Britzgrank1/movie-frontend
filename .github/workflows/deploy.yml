@@ -1,0 +1,35 @@
+name: Deploy frontend
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      APP_NAME: movies
+
+    steps:
+      - name: Hent koden
+        uses: actions/checkout@v4
+
+      - name: Installer Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer pakker
+        run: npm install
+
+      - name: Byg appen
+        run: npm run build
+
+      - name: Indlæs SSH-nøgle
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DO_SSH_KEY }}
+
+      - name: Send dist til serveren
+        run: |
+          rsync -avz --delete -e "ssh -o StrictHostKeyChecking=no" ./dist/ jetty@${{ secrets.DO_DROPLET_IP }}:/home/jetty/deployment/site/${APP_NAME}/
