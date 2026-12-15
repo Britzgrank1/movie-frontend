@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
+import { fetchFromServer } from "../services/apiFacade";
 import MovieList from "../components/movieList/MovieList";
 import SearchBar from "../components/searchBar/SearchBar";
 
@@ -21,13 +22,7 @@ function MoviesPage() {
 
 
   useEffect(() => {
-    fetch("http://localhost:7070/api/movies")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return response.json();
-      })
+    fetchFromServer("/movies", { includeAuth: false })
       .then((data) => setMovies(data))
       .catch(() => setError("Kunne ikke hente film."))
       .finally(() => setLoading(false));

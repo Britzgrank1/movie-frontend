@@ -1,4 +1,13 @@
-const BASE_URL = "http://localhost:7070/api";
+
+let BASE_URL;
+
+if (window.location.hostname === "localhost") {
+  BASE_URL = "http://localhost:7070/api";
+} else {
+  BASE_URL = "https://exam.datudvikling.dk/api";
+}
+
+
 const TOKEN_KEY = "jwtToken";
 
 function saveJwtToken(jwt) {
