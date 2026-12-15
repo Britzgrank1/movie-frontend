@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { fetchFromServer } from "../services/apiFacade";
 import MovieForm from "../components/movieForm/MovieForm";
+import SearchBar from "../components/searchBar/SearchBar";
 
 function AdminPage() {
   const [movies, setMovies] = useState([]);
   const [error, setError] = useState("");
   const [editingMovie, setEditingMovie] = useState(null);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     fetchFromServer("/movies", { includeAuth: false })
@@ -51,6 +53,10 @@ function AdminPage() {
     }
   };
 
+const filteredMovies = movies.filter((movie) =>
+    movie.title.toLowerCase().includes(search.toLowerCase())
+);
+
   return (
     <div>
       <h2>Admin</h2>
@@ -62,7 +68,8 @@ function AdminPage() {
 
       {error && <p className="error">{error}</p>}
       <ul>
-        {movies.map((movie) => (
+        <SearchBar search={search} onSearchChange={setSearch} />
+        {filteredMovies.map((movie) => (
           <li key={movie.id}>
             {movie.title}
             <button onClick={() => setEditingMovie(movie)}>Ret</button>
