@@ -1,11 +1,11 @@
-.movie-card {
+.movieCard {
   border: 1px solid #ddd;
   border-radius: 8px;
-  padding: 1rem;
+  padding: 1rem;  
   background-color: white;
   color: black;
 }
-.movie-card h3 a {
+.movieCard h3 a {
   text-decoration: none;
   color: inherit;
 }

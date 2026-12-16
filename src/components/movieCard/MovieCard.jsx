@@ -1,9 +1,9 @@
-import "./movieCard.css";
+import styles from "./movieCard.module.css";
 import { Link } from "react-router";
 
 function MovieCard({ id, title, releaseDate, tmdbRating, genres }) {
   return (
-    <div className="movie-card">
+    <div className={styles.movieCard}>
       <h3>
         <Link to={`/movies/${id}`}>{title}</Link>
       </h3>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./loginForm.css";
+import styles from "./loginForm.module.css";
 import { useNavigate, useOutletContext } from "react-router";
 
 
@@ -32,7 +32,7 @@ function LoginForm() {
     };
 
     return (
-        <form className="login-form" onSubmit={handleSubmit}>
+        <form className={styles.loginForm} onSubmit={handleSubmit}>
             <h2>Log ind</h2>
             <input name="username" placeholder="Brugernavn" />
             <input name="password" type="password" placeholder="Adgangskode" />

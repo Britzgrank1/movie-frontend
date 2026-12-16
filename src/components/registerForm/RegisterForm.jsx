@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useOutletContext } from "react-router";
 import { register } from "../../services/apiFacade";
+import styles from "../loginForm/loginForm.module.css";
 
 function RegisterForm() {
   const [error, setError] = useState("");
@@ -35,7 +36,7 @@ function RegisterForm() {
   };
 
   return (
-    <form className="login-form" onSubmit={handleSubmit}>
+    <form className={styles.loginForm} onSubmit={handleSubmit}>
       <h2>Opret bruger</h2>
       <input name="username" placeholder="Brugernavn" />
       <input name="password" type="password" placeholder="Adgangskode" />

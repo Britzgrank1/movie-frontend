@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import "./header.css";
+import styles from "./header.module.css";
 
 function Header({ loggedIn, username, isAdmin, onLogout }) {
   return (
-    <header className="header">
+    <header className={styles.header}>
       <h2> Movie App</h2>
       <nav>
       <Link to="/">Film</Link>

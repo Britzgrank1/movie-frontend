@@ -1,9 +1,9 @@
 import MovieCard from "../movieCard/MovieCard";
-import "./movieList.css";
+import styles from "./movieList.module.css";
 
 function MovieList({ movies }) {
   return (
-    <div className="movie-list">
+    <div className={styles.movieList}>
       {movies.map((movie) => (
         <MovieCard key={movie.id} {...movie} />
       ))}
