@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { fetchFromServer } from "../services/apiFacade";
 import MovieForm from "../components/movieForm/MovieForm";
 import SearchBar from "../components/searchBar/SearchBar";
+import styles from "./AdminPage.module.css";
 
 function AdminPage() {
   const [movies, setMovies] = useState([]);
@@ -58,25 +59,34 @@ const filteredMovies = movies.filter((movie) =>
 );
 
   return (
-    <div>
-      <h2>Admin</h2>
-      <MovieForm
-        onSave={handleSave}
-        movieToEdit={editingMovie}
-        onCancel={() => setEditingMovie(null)}
-      />
-
+    <div className={styles.page}>
+      <h2 className={styles.title}>Admin</h2>
+      <SearchBar search={search} onSearchChange={setSearch} />
       {error && <p className="error">{error}</p>}
-      <ul>
-        <SearchBar search={search} onSearchChange={setSearch} />
-        {filteredMovies.map((movie) => (
-          <li key={movie.id}>
-            {movie.title}
-            <button onClick={() => setEditingMovie(movie)}>Ret</button>
-            <button onClick={() => handleDelete(movie.id)}>Slet</button>
-          </li>
-        ))}
-      </ul>
+
+      <div className={styles.layout}>
+        <div className={styles.panel}>
+          <MovieForm
+            onSave={handleSave}
+            movieToEdit={editingMovie}
+            onCancel={() => setEditingMovie(null)}
+          />
+        </div>
+
+        <div className={styles.panel}>
+          <ul className={styles.movieList}>
+            {filteredMovies.map((movie) => (
+              <li key={movie.id} className={styles.movieItem}>
+                <span>{movie.title}</span>
+                <div>
+                  <button onClick={() => setEditingMovie(movie)}>Ret</button>
+                  <button onClick={() => handleDelete(movie.id)}>Slet</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   );
 }
