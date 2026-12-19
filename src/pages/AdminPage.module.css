@@ -44,3 +44,8 @@
 .movieItem button {
   margin-left: 0.5rem;
 }
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
