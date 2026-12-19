@@ -41,8 +41,8 @@ function RegisterForm() {
       <input name="username" placeholder="Brugernavn" />
       <input name="password" type="password" placeholder="Adgangskode" />
       <input name="repeatPassword" type="password" placeholder="Gentag adgangskode" />
-      {error && <p className="error">{error}</p>}
       <button type="submit">Opret bruger</button>
+      {error && <p className="error">{error}</p>}
     </form>
   );
 }

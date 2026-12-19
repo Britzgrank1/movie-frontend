@@ -36,12 +36,11 @@ function LoginForm() {
             <h2>Log ind</h2>
             <input name="username" placeholder="Brugernavn" />
             <input name="password" type="password" placeholder="Adgangskode" />
-            {error && <p className="error">{error}</p>}
             <button type="submit">Log ind</button>
             <button type="button" onClick={() => navigate("/register")}>
-             Opret bruger
+                Opret bruger
             </button>
-          
+            {error && <p className="error">{error}</p>}
         </form>
     );
 }
