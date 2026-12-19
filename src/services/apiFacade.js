@@ -26,7 +26,20 @@ export function logout() {
 }
 
 export function isLoggedIn() {
-  return readJwtToken() !== null;
+  const token = readJwtToken();
+  if (token == null) {
+    return false;
+  }
+
+  const payload = decodeJwtPayload(token);
+  const now = Date.now() / 1000;
+
+  if (payload.exp < now) {
+    logout();
+    return false;
+  }
+
+  return true;
 }
 
 function decodeJwtPayload(token) {
@@ -53,7 +66,7 @@ export function unpackToken() {
 }
 
 export async function login(credentials) {
-  const response = await fetch(`${BASE_URL}/auth/login`, { 
+  const response = await fetch(`${BASE_URL}/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(credentials),
@@ -61,7 +74,7 @@ export async function login(credentials) {
 
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.msg ?? `Login failed: ${response.status}`); 
+    throw new Error(data.msg ?? `Login failed: ${response.status}`);
   }
 
   const jwt = data?.token ?? data?.jwt ?? data?.accessToken;
