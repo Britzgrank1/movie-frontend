@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { fetchFromServer } from "../../services/apiFacade";
+import styles from "./ratingForm.module.css";
 
 function RatingForm({ movieId }) {
   const [message, setMessage] = useState("");
@@ -31,13 +32,15 @@ function RatingForm({ movieId }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={styles.ratingForm} onSubmit={handleSubmit}>
       <h3>Giv eller opdater filmens rating</h3>
       <input type="number" name="rating" min="1" max="10" placeholder="1-10" />
       <input type="text" name="comment" placeholder="Kommentar (valgfri)" />
       <button type="submit">Send rating</button>
-      {message && <p>{message}</p>}
-      {error && <p className="error">{error}</p>}
+      <div className={styles.feedback}>
+        {message && <p className={styles.success}>{message}</p>}
+        {error && <p className="error">{error}</p>}
+      </div>
     </form>
   );
 }

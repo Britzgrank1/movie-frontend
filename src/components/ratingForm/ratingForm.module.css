@@ -1,0 +1,33 @@
+.ratingForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ratingForm h3 {
+  margin: 0;
+}
+
+.ratingForm input {
+  padding: 0.5rem;
+}
+
+.ratingForm button {
+  padding: 0.5rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.success {
+  color: green;
+}
+.feedback {
+  min-height: 2rem;
+}
+
+.feedback p {
+  margin: 0.5rem 0 0;
+}
